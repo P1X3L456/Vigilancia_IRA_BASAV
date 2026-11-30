@@ -1,0 +1,162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/22/2026 4:09:51 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KAI"
+  DTS:CreatorName="KAI\black"
+  DTS:DTSID="{1132F7D8-7A62-45F7-A34C-275CB0CAAFB9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{5963F390-435B-4B30-9028-9DB648440158}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_Dim_Clima"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{188A17E6-EC80-4B7B-BCC1-8A4607B09250}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_Dim_Clima"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;MERGE dbo.Dim_Clima AS DESTINO&#xA;&#xA;USING&#xA;(&#xA;    SELECT&#xA;        Ubigeo,&#xA;        Ano,&#xA;        TemperaturaPromedio,&#xA;        HumedadPromedio,&#xA;        PrecipitacionAnual&#xA;    FROM STG.Clima&#xA;) AS ORIGEN&#xA;&#xA;ON&#xA;(&#xA;    DESTINO.Ubigeo = ORIGEN.Ubigeo&#xA;    AND DESTINO.Ano = ORIGEN.Ano&#xA;)&#xA;&#xA;WHEN MATCHED AND&#xA;(&#xA;       DESTINO.TemperaturaPromedio &lt;&gt; ORIGEN.TemperaturaPromedio&#xA;    OR DESTINO.HumedadPromedio &lt;&gt; ORIGEN.HumedadPromedio&#xA;    OR DESTINO.PrecipitacionAnual &lt;&gt; ORIGEN.PrecipitacionAnual&#xA;)&#xA;THEN UPDATE SET&#xA;    DESTINO.TemperaturaPromedio = ORIGEN.TemperaturaPromedio,&#xA;    DESTINO.HumedadPromedio = ORIGEN.HumedadPromedio,&#xA;    DESTINO.PrecipitacionAnual = ORIGEN.PrecipitacionAnual&#xA;&#xA;WHEN NOT MATCHED BY TARGET&#xA;THEN INSERT&#xA;(&#xA;    Ubigeo,&#xA;    Ano,&#xA;    TemperaturaPromedio,&#xA;    HumedadPromedio,&#xA;    PrecipitacionAnual&#xA;)&#xA;VALUES&#xA;(&#xA;    ORIGEN.Ubigeo,&#xA;    ORIGEN.Ano,&#xA;    ORIGEN.TemperaturaPromedio,&#xA;    ORIGEN.HumedadPromedio,&#xA;    ORIGEN.PrecipitacionAnual&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_Dim_Clima"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A239042C-BD2C-4A69-8A69-2C3C66EE1662}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_Dim_Clima"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. RECONCILIACION DE FILAS&#xA;============================================================*/&#xA;&#xA;IF&#xA;(&#xA;    SELECT COUNT(*) FROM STG.Clima&#xA;)&#xA;&lt;&gt;&#xA;(&#xA;    SELECT COUNT(*) FROM dbo.Dim_Clima&#xA;)&#xA;BEGIN&#xA;    THROW 50332,&#xA;          'No coincide la cantidad de registros STG.Clima y dbo.Dim_Clima.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT Ubigeo, Ano&#xA;    FROM dbo.Dim_Clima&#xA;    GROUP BY Ubigeo, Ano&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50333,&#xA;          'dbo.Dim_Clima contiene combinaciones Ubigeo y Ano duplicadas.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. REGISTROS DE STAGING NO ENCONTRADOS&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT S.Ubigeo, S.Ano&#xA;    FROM STG.Clima S&#xA;    LEFT JOIN dbo.Dim_Clima D&#xA;        ON S.Ubigeo = D.Ubigeo&#xA;        AND S.Ano = D.Ano&#xA;    WHERE D.IdClima IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50334,&#xA;          'Existen registros de STG.Clima no cargados en dbo.Dim_Clima.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_STG_Clima"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{9904E9CF-9822-42C2-A2C7-387947A12399}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_STG_Clima"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. VERIFICAR STAGING&#xA;============================================================*/&#xA;&#xA;IF NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Clima&#xA;)&#xA;BEGIN&#xA;    THROW 50330,&#xA;          'STG.Clima esta vacia.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT Ubigeo, Ano&#xA;    FROM STG.Clima&#xA;    GROUP BY Ubigeo, Ano&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50331,&#xA;          'STG.Clima contiene combinaciones Ubigeo y Ano duplicadas.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{B1CF2360-5A07-4D3D-836F-07F012931B70}"
+      DTS:From="Package\Validar_STG_Clima"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar_Dim_Clima" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E8BB380D-385F-4672-BC89-9E92A1C7A633}"
+      DTS:From="Package\Cargar_Dim_Clima"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Validar_Dim_Clima" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\Cargar_Dim_Clima"
+          TopLeft="251.428571963797,133.823529294463" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Validar_Dim_Clima"
+          TopLeft="255.714286258634,226.352940978064" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Validar_STG_Clima"
+          TopLeft="247.142857668959,33.6470587940365" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="332.485714816378,75.2470587940365">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.5764705004268"
+              Start="0,0"
+              End="0,51.0764705004268">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.0764705004268" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="336.571429111216,175.423529294463">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.9294116836003"
+              Start="0,0"
+              End="0,43.4294116836003">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.4294116836003" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

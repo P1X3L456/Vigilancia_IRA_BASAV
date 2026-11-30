@@ -1,0 +1,162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/22/2026 4:05:31 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KAI"
+  DTS:CreatorName="KAI\black"
+  DTS:DTSID="{29B28491-7C25-4DD2-89B3-CF9F3868525C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{A199F7C5-8DAE-4D48-ACD7-34C635915A8F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_DimNotificador"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{CD3B6044-426A-444F-8618-52988DCBE912}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_DimNotificador"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;MERGE dbo.Dim_Notificador AS DESTINO&#xA;&#xA;USING&#xA;(&#xA;    SELECT CodigoNotificador&#xA;    FROM STG.Notificador&#xA;) AS ORIGEN&#xA;&#xA;ON DESTINO.CodigoNotificador = ORIGEN.CodigoNotificador&#xA;&#xA;WHEN NOT MATCHED BY TARGET&#xA;THEN INSERT&#xA;(&#xA;    CodigoNotificador&#xA;)&#xA;VALUES&#xA;(&#xA;    ORIGEN.CodigoNotificador&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_Dim_Notificador"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{F00B785F-5D60-44C9-A33B-B78D50C5D921}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_Dim_Notificador"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. RECONCILIACION DE FILAS&#xA;============================================================*/&#xA;&#xA;IF&#xA;(&#xA;    SELECT COUNT(*) FROM STG.Notificador&#xA;)&#xA;&lt;&gt;&#xA;(&#xA;    SELECT COUNT(*) FROM dbo.Dim_Notificador&#xA;)&#xA;BEGIN&#xA;    THROW 50312,&#xA;          'No coincide la cantidad de registros STG.Notificador y dbo.Dim_Notificador.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT CodigoNotificador&#xA;    FROM dbo.Dim_Notificador&#xA;    GROUP BY CodigoNotificador&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50313,&#xA;          'dbo.Dim_Notificador contiene CodigoNotificador duplicados.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. REGISTROS DE STAGING NO ENCONTRADOS&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT S.CodigoNotificador&#xA;    FROM STG.Notificador S&#xA;    LEFT JOIN dbo.Dim_Notificador D&#xA;        ON S.CodigoNotificador = D.CodigoNotificador&#xA;    WHERE D.IdNotificador IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50314,&#xA;          'Existen registros de STG.Notificador no cargados en dbo.Dim_Notificador.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_STG_Notificador"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A18B2108-187C-400C-8BBE-49038CB6A10B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_STG_Notificador"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. VERIFICAR STAGING&#xA;============================================================*/&#xA;&#xA;IF NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Notificador&#xA;)&#xA;BEGIN&#xA;    THROW 50310,&#xA;          'STG.Notificador esta vacia.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT CodigoNotificador&#xA;    FROM STG.Notificador&#xA;    GROUP BY CodigoNotificador&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50311,&#xA;          'STG.Notificador contiene CodigoNotificador duplicados.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{88D3A8E4-3E53-4200-A61C-0A3F8F8DF9D2}"
+      DTS:From="Package\Validar_STG_Notificador"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar_DimNotificador" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{75E8AADF-6070-402F-9F0F-0DB098CB7C9E}"
+      DTS:From="Package\Cargar_DimNotificador"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Validar_Dim_Notificador" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\Validar_STG_Notificador"
+          TopLeft="224.28571476316,51.2352940727373" />
+        <NodeLayout
+          Size="184.8,41.6"
+          Id="Package\Cargar_DimNotificador"
+          TopLeft="227.857143342191,142.999999874655" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="320.271429052675,92.8352940727373">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.1647058019176"
+              Start="0,0"
+              End="0,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\Validar_Dim_Notificador"
+          TopLeft="230.00000048961,240.882352730034" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="323.1285719159,184.599999874655">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.2823528553789"
+              Start="0,0"
+              End="0,48.7823528553789">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.7823528553789" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

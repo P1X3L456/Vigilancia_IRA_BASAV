@@ -1,0 +1,162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/22/2026 5:09:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KAI"
+  DTS:CreatorName="KAI\black"
+  DTS:DTSID="{36AFA57B-A442-4314-AFC3-7E1D2F462126}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{3B24EFDF-C1F8-4BCA-BA3E-8E00EC3C83E8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_Dim_CaracteristicasTerritoriales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{F4376E48-4A55-4693-B8F9-5C353D421BE0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_Dim_CaracteristicasTerritoriales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;MERGE dbo.Dim_CaracteristicasTerritoriales AS DESTINO&#xA;&#xA;USING&#xA;(&#xA;    SELECT&#xA;        Ubigeo,&#xA;        AltitudMetros,&#xA;        TipoZona,&#xA;        RegionNatural,&#xA;        TipoTerritorio&#xA;    FROM STG.CaracteristicasTerritoriales&#xA;) AS ORIGEN&#xA;&#xA;ON DESTINO.Ubigeo = ORIGEN.Ubigeo&#xA;&#xA;WHEN MATCHED AND&#xA;(&#xA;       DESTINO.AltitudMetros &lt;&gt; ORIGEN.AltitudMetros&#xA;    OR DESTINO.TipoZona &lt;&gt; ORIGEN.TipoZona&#xA;    OR DESTINO.RegionNatural &lt;&gt; ORIGEN.RegionNatural&#xA;    OR DESTINO.TipoTerritorio &lt;&gt; ORIGEN.TipoTerritorio&#xA;)&#xA;THEN UPDATE SET&#xA;    DESTINO.AltitudMetros = ORIGEN.AltitudMetros,&#xA;    DESTINO.TipoZona = ORIGEN.TipoZona,&#xA;    DESTINO.RegionNatural = ORIGEN.RegionNatural,&#xA;    DESTINO.TipoTerritorio = ORIGEN.TipoTerritorio&#xA;&#xA;WHEN NOT MATCHED BY TARGET&#xA;THEN INSERT&#xA;(&#xA;    Ubigeo,&#xA;    AltitudMetros,&#xA;    TipoZona,&#xA;    RegionNatural,&#xA;    TipoTerritorio&#xA;)&#xA;VALUES&#xA;(&#xA;    ORIGEN.Ubigeo,&#xA;    ORIGEN.AltitudMetros,&#xA;    ORIGEN.TipoZona,&#xA;    ORIGEN.RegionNatural,&#xA;    ORIGEN.TipoTerritorio&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_Dim_CaracteristicasTerritoriales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{762F4E09-9987-4DE6-91BD-232B6586E721}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_Dim_CaracteristicasTerritoriales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. RECONCILIACION DE FILAS&#xA;============================================================*/&#xA;&#xA;IF&#xA;(&#xA;    SELECT COUNT(*) FROM STG.CaracteristicasTerritoriales&#xA;)&#xA;&lt;&gt;&#xA;(&#xA;    SELECT COUNT(*) FROM dbo.Dim_CaracteristicasTerritoriales&#xA;)&#xA;BEGIN&#xA;    THROW 50352,&#xA;          'No coincide la cantidad de registros STG.CaracteristicasTerritoriales y dbo.Dim_CaracteristicasTerritoriales.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT Ubigeo&#xA;    FROM dbo.Dim_CaracteristicasTerritoriales&#xA;    GROUP BY Ubigeo&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50353,&#xA;          'dbo.Dim_CaracteristicasTerritoriales contiene UBIGEO duplicados.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. REGISTROS DE STAGING NO ENCONTRADOS&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT S.Ubigeo&#xA;    FROM STG.CaracteristicasTerritoriales S&#xA;    LEFT JOIN dbo.Dim_CaracteristicasTerritoriales D&#xA;        ON S.Ubigeo = D.Ubigeo&#xA;    WHERE D.IdCaracteristica IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50354,&#xA;          'Existen registros de STG.CaracteristicasTerritoriales no cargados en dbo.Dim_CaracteristicasTerritoriales.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_STG_CaracteristicasTerritoriales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{B29F95A2-3080-4D29-B6C1-70278715C104}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_STG_CaracteristicasTerritoriales"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. VERIFICAR STAGING&#xA;============================================================*/&#xA;&#xA;IF NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.CaracteristicasTerritoriales&#xA;)&#xA;BEGIN&#xA;    THROW 50350,&#xA;          'STG.CaracteristicasTerritoriales esta vacia.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT Ubigeo&#xA;    FROM STG.CaracteristicasTerritoriales&#xA;    GROUP BY Ubigeo&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;    THROW 50351,&#xA;          'STG.CaracteristicasTerritoriales contiene UBIGEO duplicados.',&#xA;          1;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{5DF45B2B-4778-4E61-B829-8A04AF6EAA29}"
+      DTS:From="Package\Validar_STG_CaracteristicasTerritoriales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar_Dim_CaracteristicasTerritoriales" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0B6E4662-449C-4DC8-ADFC-44D670B7C68C}"
+      DTS:From="Package\Cargar_Dim_CaracteristicasTerritoriales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Validar_Dim_CaracteristicasTerritoriales" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Validar_STG_CaracteristicasTerritoriales"
+          TopLeft="198.571428994135,38.999999965815" />
+        <NodeLayout
+          Size="264,41.6"
+          Id="Package\Cargar_Dim_CaracteristicasTerritoriales"
+          TopLeft="191.428571836073,126.176470477637" />
+        <NodeLayout
+          Size="264.8,41.6"
+          Id="Package\Validar_Dim_CaracteristicasTerritoriales"
+          TopLeft="197.857143278329,208.764705699363" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="327.400000415104,80.599999965815">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.5764705118217"
+              Start="0,0"
+              End="0,38.0764705118217">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.0764705118217" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="326.842857557201,167.776470477637">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.9882352217258"
+              Start="0,0"
+              End="0,33.4882352217258">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.4882352217258" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

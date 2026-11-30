@@ -1,0 +1,162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/22/2026 3:42:48 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KAI"
+  DTS:CreatorName="KAI\black"
+  DTS:DTSID="{297FF3CE-3A0C-419F-A5E1-E8FC6E9C42A9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{6B720822-3ABC-4E6B-9EC8-FAF1A4B3F2AD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_DimGeografia"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{8127AD43-A4FE-4C71-9AD5-1503CAE023FD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_DimGeografia"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;MERGE dbo.Dim_Geografia AS DESTINO&#xA;&#xA;USING&#xA;(&#xA;    SELECT&#xA;        D.Ubigeo,&#xA;        D.NombreDistrito,&#xA;        P.IdProvincia,&#xA;        P.NombreProvincia,&#xA;        DEP.IdDepartamento,&#xA;        DEP.NombreDepartamento&#xA;&#xA;    FROM STG.Distrito D&#xA;&#xA;    INNER JOIN STG.Provincia P&#xA;        ON D.IdProvincia = P.IdProvincia&#xA;&#xA;    INNER JOIN STG.Departamento DEP&#xA;        ON P.IdDepartamento = DEP.IdDepartamento&#xA;&#xA;) AS ORIGEN&#xA;&#xA;ON DESTINO.Ubigeo = ORIGEN.Ubigeo&#xA;&#xA;/*============================================================&#xA;  SCD TIPO 1&#xA;  ACTUALIZAR SI EXISTE Y CAMBIÓ ALGÚN ATRIBUTO&#xA;============================================================*/&#xA;&#xA;WHEN MATCHED AND&#xA;(&#xA;       ISNULL(DESTINO.NombreDistrito, N'')&#xA;       &lt;&gt; ISNULL(ORIGEN.NombreDistrito, N'')&#xA;&#xA;    OR DESTINO.IdProvincia &lt;&gt; ORIGEN.IdProvincia&#xA;&#xA;    OR ISNULL(DESTINO.NombreProvincia, N'')&#xA;       &lt;&gt; ISNULL(ORIGEN.NombreProvincia, N'')&#xA;&#xA;    OR DESTINO.IdDepartamento &lt;&gt; ORIGEN.IdDepartamento&#xA;&#xA;    OR ISNULL(DESTINO.NombreDepartamento, N'')&#xA;       &lt;&gt; ISNULL(ORIGEN.NombreDepartamento, N'')&#xA;)&#xA;&#xA;THEN UPDATE SET&#xA;&#xA;    DESTINO.NombreDistrito = ORIGEN.NombreDistrito,&#xA;    DESTINO.IdProvincia = ORIGEN.IdProvincia,&#xA;    DESTINO.NombreProvincia = ORIGEN.NombreProvincia,&#xA;    DESTINO.IdDepartamento = ORIGEN.IdDepartamento,&#xA;    DESTINO.NombreDepartamento = ORIGEN.NombreDepartamento&#xA;&#xA;/*============================================================&#xA;  INSERTAR NUEVOS DISTRITOS&#xA;============================================================*/&#xA;&#xA;WHEN NOT MATCHED BY TARGET&#xA;&#xA;THEN INSERT&#xA;(&#xA;    Ubigeo,&#xA;    NombreDistrito,&#xA;    IdProvincia,&#xA;    NombreProvincia,&#xA;    IdDepartamento,&#xA;    NombreDepartamento&#xA;)&#xA;&#xA;VALUES&#xA;(&#xA;    ORIGEN.Ubigeo,&#xA;    ORIGEN.NombreDistrito,&#xA;    ORIGEN.IdProvincia,&#xA;    ORIGEN.NombreProvincia,&#xA;    ORIGEN.IdDepartamento,&#xA;    ORIGEN.NombreDepartamento&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_DimGeografia"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{418D7FBC-0BB8-476D-A868-CEE711A131CA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_DimGeografia"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  1. RECONCILIACIÓN DE FILAS&#xA;============================================================*/&#xA;&#xA;IF&#xA;(&#xA;    SELECT COUNT(*)&#xA;    FROM STG.Distrito&#xA;)&#xA;&lt;&gt;&#xA;(&#xA;    SELECT COUNT(*)&#xA;    FROM dbo.Dim_Geografia&#xA;)&#xA;BEGIN&#xA;&#xA;    THROW 50210,&#xA;          'No coincide la cantidad de registros STG.Distrito y dbo.Dim_Geografia.',&#xA;          1;&#xA;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. BUSINESS KEY DUPLICADA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT&#xA;        Ubigeo&#xA;    FROM dbo.Dim_Geografia&#xA;    GROUP BY Ubigeo&#xA;    HAVING COUNT(*) &gt; 1&#xA;)&#xA;BEGIN&#xA;&#xA;    THROW 50211,&#xA;          'dbo.Dim_Geografia contiene UBIGEO duplicados.',&#xA;          1;&#xA;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. VERIFICAR REGISTROS DE STAGING NO ENCONTRADOS&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT&#xA;        S.Ubigeo&#xA;    FROM STG.Distrito S&#xA;&#xA;    LEFT JOIN dbo.Dim_Geografia D&#xA;        ON S.Ubigeo = D.Ubigeo&#xA;&#xA;    WHERE D.IdGeografia IS NULL&#xA;)&#xA;BEGIN&#xA;&#xA;    THROW 50212,&#xA;          'Existen registros de STG.Distrito no cargados en dbo.Dim_Geografia.',&#xA;          1;&#xA;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  4. VERIFICAR DATOS INCOMPLETOS&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Geografia&#xA;    WHERE Ubigeo IS NULL&#xA;       OR NombreDistrito IS NULL&#xA;       OR IdProvincia IS NULL&#xA;       OR NombreProvincia IS NULL&#xA;       OR IdDepartamento IS NULL&#xA;       OR NombreDepartamento IS NULL&#xA;)&#xA;BEGIN&#xA;&#xA;    THROW 50213,&#xA;          'Existen registros incompletos en dbo.Dim_Geografia.',&#xA;          1;&#xA;&#xA;END;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_STG_Geografia"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{F52EEF2E-896E-4847-96C0-90A631116D62}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_STG_Geografia"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;IF NOT EXISTS (SELECT 1 FROM STG.Distrito)&#xA;    THROW 50001, 'STG.Distrito esta vacia', 1;&#xA;&#xA;IF NOT EXISTS (SELECT 1 FROM STG.Provincia)&#xA;    THROW 50002, 'STG.Provincia esta vacia', 1;&#xA;&#xA;IF NOT EXISTS (SELECT 1 FROM STG.Departamento)&#xA;    THROW 50003, 'STG.Departamento esta vacia', 1;&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Distrito D&#xA;    LEFT JOIN STG.Provincia P&#xA;        ON D.IdProvincia = P.IdProvincia&#xA;    WHERE P.IdProvincia IS NULL&#xA;)&#xA;    THROW 50004, 'Existen distritos sin provincia valida', 1;&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Provincia P&#xA;    LEFT JOIN STG.Departamento DEP&#xA;        ON P.IdDepartamento = DEP.IdDepartamento&#xA;    WHERE DEP.IdDepartamento IS NULL&#xA;)&#xA;    THROW 50005, 'Existen provincias sin departamento valido', 1;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{DC7C26B4-8A8B-49D1-8DB8-E5EDAE4208BA}"
+      DTS:From="Package\Validar_STG_Geografia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar_DimGeografia" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2C81862A-5F66-4C1F-A60F-0E6ACD32B30D}"
+      DTS:From="Package\Cargar_DimGeografia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Validar_DimGeografia" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Validar_STG_Geografia"
+          TopLeft="240.714286226703,49.705882309372" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Cargar_DimGeografia"
+          TopLeft="251.428571963797,151.411764573164" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="337.67142909525,91.305882309372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.105882263792"
+              Start="0,0"
+              End="0,52.605882263792">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.605882263792" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\Validar_DimGeografia"
+          TopLeft="246.428571953153,245.47058802013" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="338.728571958475,193.011764573164">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.4588234469656"
+              Start="0,0"
+              End="0,44.9588234469656">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.9588234469656" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

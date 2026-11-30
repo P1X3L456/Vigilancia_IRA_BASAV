@@ -1,0 +1,264 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 6:03:59 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KAI"
+  DTS:CreatorName="KAI\black"
+  DTS:DTSID="{73E2E6E5-E148-4421-8650-028E9FF28A15}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{68A2DDE0-A65F-4425-B9DF-B8032916A73E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_FactIRA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{CDC962BA-B15F-4941-BC08-20AFFE44BEC4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_FactIRA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  CARGAR TABLA DE HECHOS FACT_IRA&#xA;============================================================*/&#xA;&#xA;SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRY&#xA;&#xA;    BEGIN TRANSACTION;&#xA;&#xA;    INSERT INTO dbo.Fact_IRA&#xA;    (&#xA;        IdTiempo,&#xA;        IdGeografia,&#xA;        IdNotificador,&#xA;        IdPoblacion,&#xA;        IdClima,&#xA;        IdNivelSocioeconomico,&#xA;        IdCaracteristica,&#xA;        IdCapacidad,&#xA;        IraNoNeumonia,&#xA;        NeumoniasMen5,&#xA;        Neumonias60Mas,&#xA;        HospitalizadosMen5,&#xA;        Hospitalizados60Mas,&#xA;        DefuncionesMen5,&#xA;        Defunciones60Mas&#xA;    )&#xA;    SELECT&#xA;        T.IdTiempo,&#xA;        G.IdGeografia,&#xA;        DN.IdNotificador,&#xA;        P.IdPoblacion,&#xA;        C.IdClima,&#xA;        NS.IdNivelSocioeconomico,&#xA;        CT.IdCaracteristica,&#xA;        CS.IdCapacidad,&#xA;        R.IraNoNeumonia,&#xA;        R.NeumoniasMen5,&#xA;        R.Neumonias60Mas,&#xA;        R.HospitalizadosMen5,&#xA;        R.Hospitalizados60Mas,&#xA;        R.DefuncionesMen5,&#xA;        R.Defunciones60Mas&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    INNER JOIN dbo.Dim_Tiempo T&#xA;        ON R.Ano = T.Ano&#xA;       AND R.Semana = T.Semana&#xA;&#xA;    INNER JOIN dbo.Dim_Geografia G&#xA;        ON R.Ubigeo = G.Ubigeo&#xA;&#xA;    INNER JOIN STG.Notificador N&#xA;        ON R.IdNotificador = N.IdNotificador&#xA;&#xA;    INNER JOIN dbo.Dim_Notificador DN&#xA;        ON N.CodigoNotificador = DN.CodigoNotificador&#xA;&#xA;    INNER JOIN dbo.Dim_Poblacion P&#xA;        ON R.Ubigeo = P.Ubigeo&#xA;       AND R.Ano = P.Ano&#xA;&#xA;    INNER JOIN dbo.Dim_Clima C&#xA;        ON R.Ubigeo = C.Ubigeo&#xA;       AND R.Ano = C.Ano&#xA;&#xA;    INNER JOIN dbo.Dim_NivelSocioeconomico NS&#xA;        ON R.Ubigeo = NS.Ubigeo&#xA;       AND R.Ano = NS.Ano&#xA;&#xA;    INNER JOIN dbo.Dim_CaracteristicasTerritoriales CT&#xA;        ON R.Ubigeo = CT.Ubigeo&#xA;&#xA;    INNER JOIN dbo.Dim_CapacidadSanitaria CS&#xA;        ON R.Ubigeo = CS.Ubigeo&#xA;       AND R.Ano = CS.Ano;&#xA;&#xA;    COMMIT TRANSACTION;&#xA;&#xA;    PRINT 'Carga de Fact_IRA completada correctamente.';&#xA;&#xA;END TRY&#xA;BEGIN CATCH&#xA;&#xA;    IF @@TRANCOUNT &gt; 0&#xA;        ROLLBACK TRANSACTION;&#xA;&#xA;    THROW;&#xA;&#xA;END CATCH;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpiar_FactIRA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{436B3E27-A2F1-43B6-989E-1D52EFF9E100}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpiar_FactIRA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  LIMPIAR TABLA DE HECHOS FACT_IRA&#xA;============================================================*/&#xA;&#xA;TRUNCATE TABLE dbo.Fact_IRA;&#xA;&#xA;PRINT 'Tabla Fact_IRA limpiada correctamente.';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Reconciliar_FactIRA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{B4CEA07D-7038-43F2-8CEA-8C430C084D96}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Reconciliar_FactIRA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  RECONCILIACIÓN DE LA TABLA DE HECHOS FACT_IRA&#xA;============================================================*/&#xA;&#xA;SET NOCOUNT ON;&#xA;&#xA;/*============================================================&#xA;  1. OBTENER TOTALES DE STAGING&#xA;============================================================*/&#xA;&#xA;DECLARE&#xA;    @STG_Registros BIGINT,&#xA;    @STG_IraNoNeumonia BIGINT,&#xA;    @STG_NeumoniasMen5 BIGINT,&#xA;    @STG_Neumonias60Mas BIGINT,&#xA;    @STG_HospitalizadosMen5 BIGINT,&#xA;    @STG_Hospitalizados60Mas BIGINT,&#xA;    @STG_DefuncionesMen5 BIGINT,&#xA;    @STG_Defunciones60Mas BIGINT;&#xA;&#xA;SELECT&#xA;    @STG_Registros = COUNT_BIG(*),&#xA;    @STG_IraNoNeumonia = SUM(CAST(IraNoNeumonia AS BIGINT)),&#xA;    @STG_NeumoniasMen5 = SUM(CAST(NeumoniasMen5 AS BIGINT)),&#xA;    @STG_Neumonias60Mas = SUM(CAST(Neumonias60Mas AS BIGINT)),&#xA;    @STG_HospitalizadosMen5 = SUM(CAST(HospitalizadosMen5 AS BIGINT)),&#xA;    @STG_Hospitalizados60Mas = SUM(CAST(Hospitalizados60Mas AS BIGINT)),&#xA;    @STG_DefuncionesMen5 = SUM(CAST(DefuncionesMen5 AS BIGINT)),&#xA;    @STG_Defunciones60Mas = SUM(CAST(Defunciones60Mas AS BIGINT))&#xA;FROM STG.Registro_IRA;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. OBTENER TOTALES DE FACT_IRA&#xA;============================================================*/&#xA;&#xA;DECLARE&#xA;    @DW_Registros BIGINT,&#xA;    @DW_IraNoNeumonia BIGINT,&#xA;    @DW_NeumoniasMen5 BIGINT,&#xA;    @DW_Neumonias60Mas BIGINT,&#xA;    @DW_HospitalizadosMen5 BIGINT,&#xA;    @DW_Hospitalizados60Mas BIGINT,&#xA;    @DW_DefuncionesMen5 BIGINT,&#xA;    @DW_Defunciones60Mas BIGINT;&#xA;&#xA;SELECT&#xA;    @DW_Registros = COUNT_BIG(*),&#xA;    @DW_IraNoNeumonia = SUM(CAST(IraNoNeumonia AS BIGINT)),&#xA;    @DW_NeumoniasMen5 = SUM(CAST(NeumoniasMen5 AS BIGINT)),&#xA;    @DW_Neumonias60Mas = SUM(CAST(Neumonias60Mas AS BIGINT)),&#xA;    @DW_HospitalizadosMen5 = SUM(CAST(HospitalizadosMen5 AS BIGINT)),&#xA;    @DW_Hospitalizados60Mas = SUM(CAST(Hospitalizados60Mas AS BIGINT)),&#xA;    @DW_DefuncionesMen5 = SUM(CAST(DefuncionesMen5 AS BIGINT)),&#xA;    @DW_Defunciones60Mas = SUM(CAST(Defunciones60Mas AS BIGINT))&#xA;FROM dbo.Fact_IRA;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. COMPARAR CANTIDAD DE REGISTROS&#xA;============================================================*/&#xA;&#xA;IF @STG_Registros &lt;&gt; @DW_Registros&#xA;BEGIN&#xA;    THROW 50901,&#xA;          'La cantidad de registros no coincide.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  4. COMPARAR MEDIDAS EPIDEMIOLÓGICAS&#xA;============================================================*/&#xA;&#xA;IF ISNULL(@STG_IraNoNeumonia, 0) &lt;&gt; ISNULL(@DW_IraNoNeumonia, 0)&#xA;BEGIN&#xA;    THROW 50902, 'Diferencia en IraNoNeumonia.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_NeumoniasMen5, 0) &lt;&gt; ISNULL(@DW_NeumoniasMen5, 0)&#xA;BEGIN&#xA;    THROW 50903, 'Diferencia en NeumoniasMen5.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_Neumonias60Mas, 0) &lt;&gt; ISNULL(@DW_Neumonias60Mas, 0)&#xA;BEGIN&#xA;    THROW 50904, 'Diferencia en Neumonias60Mas.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_HospitalizadosMen5, 0) &lt;&gt; ISNULL(@DW_HospitalizadosMen5, 0)&#xA;BEGIN&#xA;    THROW 50905, 'Diferencia en HospitalizadosMen5.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_Hospitalizados60Mas, 0) &lt;&gt; ISNULL(@DW_Hospitalizados60Mas, 0)&#xA;BEGIN&#xA;    THROW 50906, 'Diferencia en Hospitalizados60Mas.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_DefuncionesMen5, 0) &lt;&gt; ISNULL(@DW_DefuncionesMen5, 0)&#xA;BEGIN&#xA;    THROW 50907, 'Diferencia en DefuncionesMen5.', 1;&#xA;END;&#xA;&#xA;IF ISNULL(@STG_Defunciones60Mas, 0) &lt;&gt; ISNULL(@DW_Defunciones60Mas, 0)&#xA;BEGIN&#xA;    THROW 50908, 'Diferencia en Defunciones60Mas.', 1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  5. CONFIRMAR RECONCILIACIÓN&#xA;============================================================*/&#xA;&#xA;PRINT 'Reconciliación de Fact_IRA completada correctamente.';&#xA;PRINT 'Los totales de staging y Fact_IRA coinciden.';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_FactIRA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{7F623B08-3BFE-4FF3-95F4-66172896BB49}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_FactIRA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  VALIDACIÓN DE LA TABLA DE HECHOS FACT_IRA&#xA;============================================================*/&#xA;&#xA;-- 1. Verificar que Fact_IRA tenga registros.&#xA;IF NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM dbo.Fact_IRA&#xA;)&#xA;BEGIN&#xA;    THROW 50801,&#xA;          'Fact_IRA no contiene registros.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;-- 2. Verificar que la cantidad de registros coincida.&#xA;IF&#xA;(&#xA;    SELECT COUNT_BIG(*)&#xA;    FROM dbo.Fact_IRA&#xA;)&#xA;&lt;&gt;&#xA;(&#xA;    SELECT COUNT_BIG(*)&#xA;    FROM STG.Registro_IRA&#xA;)&#xA;BEGIN&#xA;    THROW 50802,&#xA;          'La cantidad de registros de Fact_IRA no coincide con STG.Registro_IRA.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;-- 3. Verificar que no existan claves dimensionales nulas.&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM dbo.Fact_IRA&#xA;    WHERE IdTiempo IS NULL&#xA;       OR IdGeografia IS NULL&#xA;       OR IdNotificador IS NULL&#xA;       OR IdPoblacion IS NULL&#xA;       OR IdClima IS NULL&#xA;       OR IdNivelSocioeconomico IS NULL&#xA;       OR IdCaracteristica IS NULL&#xA;       OR IdCapacidad IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50803,&#xA;          'Existen claves dimensionales nulas en Fact_IRA.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;-- 4. Mostrar cantidad de registros cargados.&#xA;SELECT&#xA;    COUNT_BIG(*) AS TotalRegistrosFactIRA&#xA;FROM dbo.Fact_IRA;&#xA;&#xA;&#xA;PRINT 'Validación de Fact_IRA completada correctamente.';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Validar_Prerequisitos_FactIRA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{95B4B098-EDF1-4A0D-8D40-F2DD19D9667C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Validar_Prerequisitos_FactIRA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B1CE61E-F321-4912-93E6-E2D896D750E9}"
+          SQLTask:SqlStatementSource="&#xA;/*============================================================&#xA;  VALIDACIÓN DE PRERREQUISITOS PARA FACT_IRA&#xA;============================================================*/&#xA;&#xA;-- Si algo falla, el paquete se detiene antes de modificar Fact_IRA.&#xA;&#xA;&#xA;/*============================================================&#xA;  1. STG.Registro_IRA DEBE CONTENER REGISTROS&#xA;============================================================*/&#xA;&#xA;IF NOT EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA&#xA;)&#xA;BEGIN&#xA;    THROW 50701,&#xA;          'STG.Registro_IRA no contiene registros.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  2. DIM_TIEMPO&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_Tiempo T&#xA;        ON R.Ano = T.Ano&#xA;       AND R.Semana = T.Semana&#xA;&#xA;    WHERE T.IdTiempo IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50702,&#xA;          'Existen registros sin correspondencia en Dim_Tiempo.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  3. DIM_GEOGRAFIA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_Geografia G&#xA;        ON R.Ubigeo = G.Ubigeo&#xA;&#xA;    WHERE G.IdGeografia IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50703,&#xA;          'Existen distritos sin correspondencia en Dim_Geografia.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  4. DIM_NOTIFICADOR&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN STG.Notificador N&#xA;        ON R.IdNotificador = N.IdNotificador&#xA;&#xA;    LEFT JOIN dbo.Dim_Notificador D&#xA;        ON N.CodigoNotificador = D.CodigoNotificador&#xA;&#xA;    WHERE D.IdNotificador IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50704,&#xA;          'Existen notificadores sin correspondencia en Dim_Notificador.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  5. DIM_POBLACION&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_Poblacion P&#xA;        ON R.Ubigeo = P.Ubigeo&#xA;       AND R.Ano = P.Ano&#xA;&#xA;    WHERE P.IdPoblacion IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50705,&#xA;          'Existen registros sin correspondencia en Dim_Poblacion.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  6. DIM_CLIMA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_Clima C&#xA;        ON R.Ubigeo = C.Ubigeo&#xA;       AND R.Ano = C.Ano&#xA;&#xA;    WHERE C.IdClima IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50706,&#xA;          'Existen registros sin correspondencia en Dim_Clima.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  7. DIM_NIVELSOCIOECONOMICO&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_NivelSocioeconomico N&#xA;        ON R.Ubigeo = N.Ubigeo&#xA;       AND R.Ano = N.Ano&#xA;&#xA;    WHERE N.IdNivelSocioeconomico IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50707,&#xA;          'Existen registros sin correspondencia en Dim_NivelSocioeconomico.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  8. DIM_CARACTERISTICASTERRITORIALES&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_CaracteristicasTerritoriales C&#xA;        ON R.Ubigeo = C.Ubigeo&#xA;&#xA;    WHERE C.IdCaracteristica IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50708,&#xA;          'Existen registros sin correspondencia en Dim_CaracteristicasTerritoriales.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  9. DIM_CAPACIDADSANITARIA&#xA;============================================================*/&#xA;&#xA;IF EXISTS&#xA;(&#xA;    SELECT 1&#xA;    FROM STG.Registro_IRA R&#xA;&#xA;    LEFT JOIN dbo.Dim_CapacidadSanitaria C&#xA;        ON R.Ubigeo = C.Ubigeo&#xA;       AND R.Ano = C.Ano&#xA;&#xA;    WHERE C.IdCapacidad IS NULL&#xA;)&#xA;BEGIN&#xA;    THROW 50709,&#xA;          'Existen registros sin correspondencia en Dim_CapacidadSanitaria.',&#xA;          1;&#xA;END;&#xA;&#xA;&#xA;/*============================================================&#xA;  VALIDACIÓN COMPLETADA&#xA;============================================================*/&#xA;&#xA;PRINT 'Validación de prerrequisitos de Fact_IRA completada correctamente.';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{46466F79-8771-423C-A9EC-B26B9F83447D}"
+      DTS:From="Package\Validar_Prerequisitos_FactIRA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Limpiar_FactIRA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{997CA679-FEBA-4731-888F-783685A9FB6C}"
+      DTS:From="Package\Limpiar_FactIRA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Cargar_FactIRA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{27917CED-161A-471E-9104-4F2AB69F9D4E}"
+      DTS:From="Package\Cargar_FactIRA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\Validar_FactIRA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{FC901156-5E3D-48AE-94FF-450ECEA0560A}"
+      DTS:From="Package\Validar_FactIRA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\Reconciliar_FactIRA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="219.2,41.6"
+          Id="Package\Validar_Prerequisitos_FactIRA"
+          TopLeft="252.142857679603,21.4117646871141" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Limpiar_FactIRA"
+          TopLeft="280.000000596046,94.0588234469656" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="359.671429137825,63.0117646871141">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.0470587598515"
+              Start="0,0"
+              End="0,23.5470587598515">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5470587598515" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Cargar_FactIRA"
+          TopLeft="282.857143459271,168.999999851865" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="358.228572027659,135.658823446966">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.3411764048994"
+              Start="0,0"
+              End="0,25.8411764048994">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.8411764048994" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Validar_FactIRA"
+          TopLeft="282.857143459272,246.999999783495" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="359.057143459271,210.599999851865">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.39999993163"
+              Start="0,0"
+              End="0,28.89999993163">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.89999993163" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Reconciliar_FactIRA"
+          TopLeft="276.507937096549,323.211764427561" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="360.682540277911,288.599999783495">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.6117646440663"
+              Start="0,0"
+              End="0,27.1117646440663">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.1117646440663" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
