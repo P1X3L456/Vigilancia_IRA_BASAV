@@ -1,0 +1,315 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="8d9c2d28-0df4-4c70-848f-edab706c00f9" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Poblacion</ID>
+  <Name>Poblacion</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1218" scrolltop="-3090" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6371" y="11705" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Poblacion" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3895" height="3747" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000370f0000a30e0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Poblacion" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1218</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-3090</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="225">
+            <Shape Id="Id Poblacion" Expanded="true">
+              <Attributes>
+                <Attribute Id="Id Poblacion" />
+                <Attribute Id="Ano" />
+                <Attribute Id="Densidad Poblacional" />
+                <Attribute Id="Poblacion60 Mas" />
+                <Attribute Id="Poblacion Men5" />
+                <Attribute Id="Poblacion Total" />
+                <Attribute Id="Superficie Km2" />
+                <Attribute Id="Ubigeo" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="ab3f9d24-e7a7-42e0-b243-5c14348c54a8">
+    <DataSourceViewID>DSV_Vigilancia_IRA</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="94fcb6e0-32b4-4323-8a32-4d97b85c126f">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="2cf61e05-e658-4ecb-a5f3-1304485ab75a">
+      <ID>Id Poblacion</ID>
+      <Name>Id Poblacion</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="005d8428-5fab-4ccb-8884-3da2cd81ea45">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="01869ea6-e46f-4fb8-9401-139b0b4d0add">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>IdPoblacion</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="30aa8bbf-966b-4bfb-abe5-c31c2cc5e260">
+          <AttributeID>Ubigeo</AttributeID>
+          <Name>Ubigeo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="4778f966-b84a-4649-aefd-706f573a3f5e">
+          <AttributeID>Ano</AttributeID>
+          <Name>Año</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="dff9904a-9a24-4ffd-b0fe-273937b9791f">
+          <AttributeID>Poblacion Total</AttributeID>
+          <Name>Poblacion Total</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3f7746a8-d99b-44dc-9dbc-2ea46c9493bb">
+          <AttributeID>Poblacion Men5</AttributeID>
+          <Name>Poblacion Menor de 5 Años</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="6f885cfa-4be2-4bc3-8105-0425baaab3ee">
+          <AttributeID>Poblacion60 Mas</AttributeID>
+          <Name>Poblacion de 60 Años a Mas</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="276bce12-7b34-4a85-88d7-54894c06c631">
+          <AttributeID>Superficie Km2</AttributeID>
+          <Name>Superficie Km2</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="8aa67265-a4a3-4839-90ad-599fd1214566">
+          <AttributeID>Densidad Poblacional</AttributeID>
+          <Name>Densidad Poblacional</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="09f0beef-57ac-43e3-88c8-4b5ecc70e90f">
+      <ID>Ubigeo</ID>
+      <Name>Ubigeo</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="19810fa7-ecd5-4a64-8874-b67ea473c3c3">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="05845a16-ab60-4679-95f7-dfd97d767a86">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>Ubigeo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="132d2c71-41bf-44bf-af5c-cec9417709a7">
+        <DataType>WChar</DataType>
+        <DataSize>6</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="c40d3799-972c-47ba-8df8-528a218dab6a">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>Ubigeo</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6d09cc86-5368-4fd3-b900-f22fe24e4966">
+      <ID>Ano</ID>
+      <Name>Año</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="a70afdbe-7033-4478-973f-9e324b07cfe8">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a50f02c9-0820-4675-b88c-b8b424c7b4c4">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>Ano</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="771b758c-e72a-4e11-aea6-db78973f3b4a">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="6714e5bd-f026-4ef1-99c5-c32879190634">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>Ano</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="9ae7fd24-ccce-4298-a28d-fc39f67984bb">
+      <ID>Poblacion Total</ID>
+      <Name>Poblacion Total</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6ab5758a-f499-4a78-861c-7bafd2063616">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="96f2b176-849b-4a0d-8730-3b73ca123f64">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>PoblacionTotal</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3684a55b-0aca-4162-9c9d-1ad870bc9ad0">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="a62d5950-3832-438f-89b2-ac017569554a">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>PoblacionTotal</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="990ee694-5b90-406b-b3ca-53a709c45a24">
+      <ID>Poblacion Men5</ID>
+      <Name>Poblacion Menor de 5 Años</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="5862c450-a613-497b-b919-05705554ad04">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a4afb594-185b-41a8-b28f-adcecc95d67e">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>PoblacionMen5</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="a30f4360-c995-4728-8e71-2aac7369e3a7">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="6ee10471-262b-48d7-ad00-d6e2ad888307">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>PoblacionMen5</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6bcb957b-8ab0-4ab3-9632-56f70fcb15c6">
+      <ID>Poblacion60 Mas</ID>
+      <Name>Poblacion de 60 Años a Mas</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="43307bf2-6bc8-4f3a-ba54-5b191a7f0f7c">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="76b45448-c322-4008-98e9-30a3c3113ddb">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>Poblacion60Mas</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3200aff3-a42a-4403-8d7f-f7b8e9af95dc">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ba8d27da-f935-49ad-982d-2e9f47e646fa">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>Poblacion60Mas</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7817e3c2-be82-43ee-bb41-c3a2b6363b13">
+      <ID>Superficie Km2</ID>
+      <Name>Superficie Km2</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="13348f24-b30f-44b2-883b-31d6f70817f5">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="8a492609-308c-4295-b0b3-d3f9ed5af415">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>SuperficieKm2</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="5fe7045e-164b-4cfd-be0e-ad899c99f7d5">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="90c35d1f-627c-42d8-99dd-0470cd2f3881">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>SuperficieKm2</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="068f2b93-5f2b-4132-ba1a-8b3f08f0b9c0">
+      <ID>Densidad Poblacional</ID>
+      <Name>Densidad Poblacional</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="dbb5fae8-671c-4733-b4b5-506b0bb15763">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4af5ea4e-cacc-475b-ae38-f13914d5cfc1">
+            <TableID>dbo_Dim_Poblacion</TableID>
+            <ColumnID>DensidadPoblacional</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="34159599-a52b-498f-8cff-1f970a2a5b89">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="74e3ed4b-653c-465d-b2b0-2a74db466c97">
+          <TableID>dbo_Dim_Poblacion</TableID>
+          <ColumnID>DensidadPoblacional</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

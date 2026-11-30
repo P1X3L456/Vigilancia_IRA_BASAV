@@ -1,0 +1,246 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="a64bdb31-a958-410a-8802-4867c9a9e65c" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Caracteristicas Territoriales</ID>
+  <Name>Caracteristicas Territoriales</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1599" scrolltop="-3154" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6371" y="12298" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_CaracteristicasTerritoriales" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3133" height="3027" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00003d0c0000d30b0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_CaracteristicasTerritoriales" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1599</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-3154</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="6306abf5-4eae-4cf9-84f2-dcc95a2b86dc">
+    <DataSourceViewID>DSV_Vigilancia_IRA</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="76f3d034-8f70-404f-ab23-fe4abe4e7247">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="5dbcb5ce-bf29-4b66-ae3e-4bf4ef1ca29a">
+      <ID>Id Caracteristica</ID>
+      <Name>Id Caracteristica</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="51b5ff08-4c1a-4973-8650-841c437af488">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="109f86cf-78b0-4c0f-bfb1-3c4e0142c14a">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>IdCaracteristica</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="8afc449c-5f7f-41cd-af2e-fa98035e1a95">
+          <AttributeID>Ubigeo</AttributeID>
+          <Name>Ubigeo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="4f8b8614-7662-4ac3-a3a0-205b84ef5031">
+          <AttributeID>Altitud Metros</AttributeID>
+          <Name>Altitud en Metros</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="644c86c7-5fb5-436e-bfc4-b3ad70f08920">
+          <AttributeID>Tipo Zona</AttributeID>
+          <Name>Tipo de Zona</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="4305f071-c2c8-4fab-b74b-e25d610ce9ec">
+          <AttributeID>Region Natural</AttributeID>
+          <Name>Region Natural</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="93e2313f-d583-4a78-a8e9-175886ffd9aa">
+          <AttributeID>Tipo Territorio</AttributeID>
+          <Name>Tipo de Territorio</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d38b6e6e-d29a-44a4-9862-da5ab0735416">
+      <ID>Ubigeo</ID>
+      <Name>Ubigeo</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d403f51a-2ba2-4265-b403-8eb74c8a43c9">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="1b00a976-1a5f-4b66-9a5b-dbe3deb3efec">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>Ubigeo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="89427b51-2f19-41fe-95d1-2cb6fd862308">
+        <DataType>WChar</DataType>
+        <DataSize>6</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="076753cf-eb9c-43f5-bae6-b6f039423ab3">
+          <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+          <ColumnID>Ubigeo</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="86095585-9ad7-49bc-96ca-f4793ce22463">
+      <ID>Altitud Metros</ID>
+      <Name>Altitud en Metros</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="eb9292f4-1f38-48a3-930f-17de2668164f">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="27b9782f-3469-42c8-9489-7ddb99c01255">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>AltitudMetros</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="37bdfbd5-4b1e-491f-bab2-63d119aa0d4c">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="42407961-d694-4f93-8635-2fb69204c277">
+          <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+          <ColumnID>AltitudMetros</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6a4d6125-3b05-4d3b-961f-f71bf78c7d50">
+      <ID>Tipo Zona</ID>
+      <Name>Tipo de Zona</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6a0ae10c-4a88-403d-9d08-68b77b0e04a9">
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3e45e553-34d9-4aee-b9df-67a42ca8a235">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>TipoZona</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="9247ace3-a2ea-4c23-b846-24ec5e6f33cf">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="2e9ea960-db60-4141-915c-2c441f350b72">
+          <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+          <ColumnID>TipoZona</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="572983d8-393d-4689-88a8-8627a066cf78">
+      <ID>Region Natural</ID>
+      <Name>Region Natural</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="1bcd6013-1d2e-4288-a358-2b8467e49629">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="cba2426b-7bb2-4b37-92de-765c6b6478f3">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>RegionNatural</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="ea081948-8715-4aa5-a2f3-978e93e20725">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ed587c4e-18a9-4d3f-b0fa-df6000bfd050">
+          <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+          <ColumnID>RegionNatural</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="c7bf8dbb-db75-4ce9-9c60-7dceab76b1dd">
+      <ID>Tipo Territorio</ID>
+      <Name>Tipo de Territorio</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e8fcefa6-8da3-47c6-a783-68af1349e135">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="63e3b595-39e1-4bf5-8b4f-28c216a05f18">
+            <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+            <ColumnID>TipoTerritorio</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="e05e1e6d-1fd3-4de0-bea9-45c934eba455">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="e1f2a2aa-1785-423d-b723-de667224c1db">
+          <TableID>dbo_Dim_CaracteristicasTerritoriales</TableID>
+          <ColumnID>TipoTerritorio</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

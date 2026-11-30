@@ -1,0 +1,889 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="37115e8d-16fb-4a95-9515-5b8c223fca1f" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Vigilancia IRA</ID>
+  <Name>Vigilancia IRA</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="18" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2430" scrolltop="-615" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="16087" y="17547" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Tiempo" left="3795" top="17361" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00006b0a0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Tiempo" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Geografia" left="20" top="10675" logicalid="2" controlid="2" masterid="0" hint1="0" hint2="0" width="4043" height="3387" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000cb0f00003b0d0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Geografia" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_CaracteristicasTerritoriales" left="13012" top="11934" logicalid="3" controlid="3" masterid="0" hint1="0" hint2="0" width="3133" height="3027" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00003d0c0000d30b0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_CaracteristicasTerritoriales" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_NivelSocioeconomico" left="9632" top="0" logicalid="4" controlid="4" masterid="0" hint1="0" hint2="0" width="4720" height="3387" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000701200003b0d0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_NivelSocioeconomico" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Clima" left="9195" top="17361" logicalid="5" controlid="5" masterid="0" hint1="0" hint2="0" width="4085" height="3027" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000f50f0000d30b0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Clima" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_CapacidadSanitaria" left="2723" top="0" logicalid="6" controlid="6" masterid="0" hint1="0" hint2="0" width="4509" height="3387" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00009d1100003b0d0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_CapacidadSanitaria" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Notificador" left="613" top="6687" logicalid="7" controlid="7" masterid="0" hint1="0" hint2="0" width="3450" height="1588" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00007a0d000034060000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Notificador" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Poblacion" left="13012" top="5787" logicalid="8" controlid="8" masterid="0" hint1="0" hint2="0" width="3895" height="3747" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000370f0000a30e0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Poblacion" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Fact_IRA" left="6463" top="7874" logicalid="9" controlid="9" masterid="0" hint1="0" hint2="0" width="4149" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00003510000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Fact_IRA" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4896" top="12574" logicalid="10" controlid="10" masterid="0" hint1="0" hint2="0" width="2841" height="5287" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Tiempo]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="9" sourceattachpoint="4" destattachpoint="3" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="5295" y="17361" />
+              <point x="5295" y="15118" />
+              <point x="7437" y="15118" />
+              <point x="7437" y="12874" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="3763" top="10624" logicalid="11" controlid="11" masterid="0" hint1="0" hint2="0" width="3000" height="2144" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Geografia]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="9" sourceattachpoint="19" destattachpoint="24" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="4063" y="12368" />
+              <point x="5263" y="12368" />
+              <point x="5263" y="10924" />
+              <point x="6463" y="10924" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="10312" top="10624" logicalid="12" controlid="12" masterid="0" hint1="0" hint2="0" width="3000" height="3223" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Caracteristica]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="9" sourceattachpoint="14" destattachpoint="25" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="13012" y="13447" />
+              <point x="11812" y="13447" />
+              <point x="11812" y="10924" />
+              <point x="10612" y="10924" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8787" top="2888" logicalid="13" controlid="13" masterid="0" hint1="0" hint2="0" width="3605" height="5286" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_NivelSocioeconomico]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="4" destid="9" sourceattachpoint="9" destattachpoint="8" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="11992" y="3387" />
+              <point x="11992" y="5630" />
+              <point x="9087" y="5630" />
+              <point x="9087" y="7874" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="8787" top="12574" logicalid="14" controlid="14" masterid="0" hint1="0" hint2="0" width="2850" height="5287" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Clima]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="9" sourceattachpoint="6" destattachpoint="9" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="11237" y="17361" />
+              <point x="11237" y="15118" />
+              <point x="9087" y="15118" />
+              <point x="9087" y="12874" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4578" top="2888" logicalid="15" controlid="15" masterid="0" hint1="0" hint2="0" width="3159" height="5286" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Capacidad]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="9" sourceattachpoint="7" destattachpoint="2" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="4977" y="3387" />
+              <point x="4977" y="5630" />
+              <point x="7437" y="5630" />
+              <point x="7437" y="7874" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="3763" top="7082" logicalid="16" controlid="16" masterid="0" hint1="0" hint2="0" width="3000" height="2492" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Notificador]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="7" destid="9" sourceattachpoint="13" destattachpoint="18" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="4063" y="7481" />
+              <point x="5263" y="7481" />
+              <point x="5263" y="9274" />
+              <point x="6463" y="9274" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="10312" top="7261" logicalid="17" controlid="17" masterid="0" hint1="0" hint2="0" width="3000" height="2313" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="16448250" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FactIRA_Poblacion]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="8" destid="9" sourceattachpoint="20" destattachpoint="19" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="13012" y="7660" />
+              <point x="11812" y="7660" />
+              <point x="11812" y="9274" />
+              <point x="10612" y="9274" />
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-2430</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-615</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>75</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="fc99ff1c-36e9-4862-ac23-707543abc5f7">
+      <ID>Nivel Socioeconomico</ID>
+      <Name>Nivel Socioeconomico</Name>
+      <DimensionID>Nivel Socioeconomico</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="a3ab1b4b-f473-406d-ba4a-81735b298169">
+          <AttributeID>Id Nivel Socioeconomico</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="54af8a7d-3c84-4a13-a072-6d4b6872e45e">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="5549ec77-385f-4ec4-887f-59a58d6d41d2">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b909250e-fad9-43b7-a765-aff0791c96f7">
+          <AttributeID>Porcentaje Pobreza</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="87af9699-dedd-4942-b1e1-40bccde69ea6">
+          <AttributeID>Porcentaje Pobreza Extrema</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f35ce0b8-95c6-46f4-a6b1-d4ff438caf55">
+          <AttributeID>Ingreso Promedio Mensual</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f9d41da3-82d5-4e9a-8e49-654b2e78f745">
+          <AttributeID>Nivel Socioeconomico</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="d6955d87-eeeb-46e9-a9c2-f3977f8464aa">
+      <ID>Clima</ID>
+      <Name>Clima</Name>
+      <DimensionID>Clima</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="80d269f5-4591-47a0-8a8e-abb37db3ed6d">
+          <AttributeID>Id Clima</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="9971bfe6-e8c6-4382-9fe0-fba1f52b0725">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="58ce2715-015a-4680-ac2c-cf3548930062">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="ef915d3e-086c-4374-8001-707dd42154e6">
+          <AttributeID>Temperatura Promedio</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="dda90267-95e5-4ded-8aaa-c82109f79206">
+          <AttributeID>Humedad Promedio</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="7dd465e5-8674-483c-81fb-6a64aa35b29c">
+          <AttributeID>Precipitacion Anual</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="f542eed5-4c36-4bfc-a18d-aa9167bdc069">
+      <ID>Notificador</ID>
+      <Name>Notificador</Name>
+      <DimensionID>Notificador</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="cfb23fcf-9e8f-4a32-9e5d-5e22e920dd13">
+          <AttributeID>Id Notificador</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="652fb758-85f7-4705-b238-3619da131970">
+      <ID>Geografia</ID>
+      <Name>Geografia</Name>
+      <DimensionID>Geografia</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="03ffdae2-3246-4c83-88df-0de5765bbaa9">
+          <AttributeID>Id Geografia</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a5dc8a9c-2458-493d-818d-9a321bc83572">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b56290a5-cf86-46ce-87a4-92847a5a7b72">
+          <AttributeID>Id Provincia</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f69ca541-2826-42b5-9b02-8da8fcc06fe3">
+          <AttributeID>Nombre Provincia</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="e5cc848a-9a41-4e23-a72c-fd2e847c65cb">
+          <AttributeID>Id Departamento</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b7a7cffe-12b4-4ad1-b5d5-692300ad6066">
+          <AttributeID>Nombre Departamento</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="7174646c-70ae-470d-b2a3-87934b747253">
+          <HierarchyID>Jerarquía</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="b6e9348d-5e41-4693-aa22-bd38b76a5366">
+      <ID>Capacidad Sanitaria</ID>
+      <Name>Capacidad Sanitaria</Name>
+      <DimensionID>Capacidad Sanitaria</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="7951a50c-b419-489f-9ea2-8e1e1f8b3140">
+          <AttributeID>Id Capacidad</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a077cbaf-5f71-46c3-b81b-31151b6ce7b9">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a81c299d-fba7-4341-87d1-456a469eb167">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="453e7ff6-2b55-43af-b85a-6a92ae9bc866">
+          <AttributeID>Cantidad Establecimientos</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="76238028-ccdb-4ca5-a1f3-7fb742d74440">
+          <AttributeID>Camas Disponibles</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="515a02e8-66a6-4d8c-a93d-3c1e38ba5c61">
+          <AttributeID>Personal Salud</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="42da1b6d-b277-4395-a5a3-3cbba780cd22">
+          <AttributeID>Nivel Capacidad</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="e944eff6-f106-4339-9b54-68844356ad0f">
+      <ID>Caracteristicas Territoriales</ID>
+      <Name>Caracteristicas Territoriales</Name>
+      <DimensionID>Caracteristicas Territoriales</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="ce3f9521-b818-478c-ad1b-c6dc721c711e">
+          <AttributeID>Id Caracteristica</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="4ef5d7ea-d510-4c6a-9448-66052de1e13c">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a10edd7b-317e-49c5-bc48-3a9ad7931a1d">
+          <AttributeID>Altitud Metros</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="43520202-1f94-45a6-8cf5-83d53347b6fd">
+          <AttributeID>Tipo Zona</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="65838e76-377d-4dba-8dcb-7d875d31665d">
+          <AttributeID>Region Natural</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="5d26cb0e-75ba-44f6-80b3-75ea0d02398d">
+          <AttributeID>Tipo Territorio</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="c8e4d528-ee52-4cfd-b582-892487b7e379">
+      <ID>Poblacion</ID>
+      <Name>Poblacion</Name>
+      <DimensionID>Poblacion</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="589f2a75-ca13-410d-9969-4b758ad0284c">
+          <AttributeID>Id Poblacion</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="af6d7a82-8216-4202-ac99-d8ef3ea1704c">
+          <AttributeID>Ubigeo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="d58baf1d-3e91-4ff1-885b-f77324171a5e">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="1bf93e2e-c30b-45be-ad12-39ee6cdb7ad2">
+          <AttributeID>Poblacion Total</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="256a50d0-439b-47aa-aaa7-5b8532c8d0c3">
+          <AttributeID>Poblacion Men5</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="d4c87cfd-ea63-4ab0-a402-3d7cee9ae0d3">
+          <AttributeID>Poblacion60 Mas</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="b5f29c50-720d-4868-a5a7-4983edb9505a">
+          <AttributeID>Superficie Km2</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="7dbb0c29-f4b8-4f7b-927f-5f0325afcc2a">
+          <AttributeID>Densidad Poblacional</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="89dadbaa-d0db-444d-aa68-e5a4292869bf">
+      <ID>Tiempo</ID>
+      <Name>Tiempo</Name>
+      <DimensionID>Tiempo</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="80769094-2c58-4716-9f0b-97bd02e810fe">
+          <AttributeID>Id Tiempo</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="84c432d3-a873-4dcb-a93b-94ebfcc0b586">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="77a951c3-3d72-4056-97f8-518c01c739d0">
+          <AttributeID>Semana</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="301d4038-de00-488e-94a1-797c96436154">
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="2743c6fd-3cb0-492f-b47d-a94b6e6d6804">
+          <AttributeID>Temporada</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="84440078-a877-4136-a896-1e2b46ecfdfc">
+          <HierarchyID>Jerarquía</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="5f2f95c9-1d36-4fd4-ab61-a1e8c680e803">
+      <ID>Fact IRA</ID>
+      <Name>Indicadores Epidemiologicos</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="f2983bd7-6870-4318-9ee7-b336f3e2b1ba">
+          <ID>Ira No Neumonia</ID>
+          <Name>IRA No Neumonia</Name>
+          <Source dwd:design-time-name="0cde74d3-02e9-4bc5-8a59-b2f157779369">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="57a00d05-6e7a-44f7-99b8-37e7a2d2aef0">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>IraNoNeumonia</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="9e714a27-13ca-409a-a787-af0c49acad8d">
+          <ID>Neumonias Men5</ID>
+          <Name>Neumonias Menores de 5 Años</Name>
+          <Source dwd:design-time-name="d4b07262-8aa2-4ac2-bacd-3814ca984b88">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="a7033986-c996-47e8-bea9-884d03bb22bd">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>NeumoniasMen5</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="a26804d1-9b00-4717-83a7-2fd1e9e7fe2a">
+          <ID>Neumonias60 Mas</ID>
+          <Name>Neumonias de 60 Años a Mas</Name>
+          <Source dwd:design-time-name="703779af-2649-4df1-af3d-a90f2e9378b8">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="15c324c4-9c00-4cc5-865b-a198d020901d">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>Neumonias60Mas</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="b3641cb2-a414-47e6-9918-ed2bbece3d89">
+          <ID>Hospitalizados Men5</ID>
+          <Name>Hospitalizados Menores de 5 Años</Name>
+          <Source dwd:design-time-name="db3b8a19-145b-42de-b4ed-b7f36e63d103">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="73fb0b02-e8c7-43ff-8e31-5a36a20897b8">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>HospitalizadosMen5</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="e791ab67-6d21-4d50-97a7-3b264c89f9ef">
+          <ID>Hospitalizados60 Mas</ID>
+          <Name>Hospitalizados de 60 Años a Mas</Name>
+          <Source dwd:design-time-name="5771a21f-4fd4-4ae1-b2d6-b8c4a4ebff28">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="3a6675b4-9e8b-49b1-af5e-e557616b2fb4">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>Hospitalizados60Mas</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="d132a42e-ce5a-41d8-8e4b-3b2172c45006">
+          <ID>Defunciones Men5</ID>
+          <Name>Defunciones Menores de 5 Años</Name>
+          <Source dwd:design-time-name="e2411df5-ede7-4e17-8f8a-89ca5ac130ea">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="aea51e43-c20d-4ffe-87cb-8865fe723098">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>DefuncionesMen5</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="e95f1914-ab6c-4e7e-8a61-efecf2a7d214">
+          <ID>Defunciones60 Mas</ID>
+          <Name>Defunciones de 60 Años a Mas</Name>
+          <Source dwd:design-time-name="3917da8c-b8e2-4226-9d48-88d78d45a3c1">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6961e779-a2b9-4e63-8f40-ef469ccd3f3e">
+              <TableID>dbo_Fact_IRA</TableID>
+              <ColumnID>Defunciones60Mas</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="9d7c0e43-3cf4-41cb-86e0-db8ab53c7099">
+          <ID>Recuento Fact IRA</ID>
+          <Name>Total de Registros</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="f37b0e68-f43d-4256-8b99-a19e008a288b">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="fab97a3f-57e4-4def-a460-1e7f60a95445">
+              <TableID>dbo_Fact_IRA</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="3f6fe642-fe74-49e5-9823-e04405635739">
+          <CubeDimensionID>Nivel Socioeconomico</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="79ab7e22-220a-42df-ace2-00e2102fd695">
+              <AttributeID>Id Nivel Socioeconomico</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="30d7ae49-b5a2-4b5d-8cc0-894ace1aa602">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="d27907f8-ce5f-4dbb-8635-b79c81a9c691">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdNivelSocioeconomico</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="b88b9c0e-d61c-455f-9d28-28833b05e854">
+          <CubeDimensionID>Clima</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="61b55fe1-60c2-4cd4-8dda-c40307c0a6e1">
+              <AttributeID>Id Clima</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="96760025-5747-4749-a12f-bd80fbb6995f">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="1d8a64d8-fa05-423b-a35a-c745a1c0f986">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdClima</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="5a9fedf4-2f6d-48d7-a751-437c777a4f4c">
+          <CubeDimensionID>Notificador</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="9aedd3ce-0df2-4707-a4b0-c0b6579f5c30">
+              <AttributeID>Id Notificador</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="3175a33f-a971-4799-b287-0d6c56327961">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="2e236111-53e1-4861-8cc1-6705e254812e">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdNotificador</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="9ead1a69-1805-426c-a0ab-26a8665f4401">
+          <CubeDimensionID>Geografia</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="469db08a-d925-492b-96f4-effe080fb418">
+              <AttributeID>Id Geografia</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="1e16021f-280a-4449-8a96-842aeb9eea35">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f6f562cc-f077-471a-bab7-0be3484da765">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdGeografia</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="e43de8de-41e1-4dd5-9127-0272f3ace7be">
+          <CubeDimensionID>Capacidad Sanitaria</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="c0262e98-f7eb-4ec3-8100-a82e77fbcff1">
+              <AttributeID>Id Capacidad</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="e9bb9f18-730c-46bf-8c8b-7cbea86f77f2">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="e4bc6a75-a922-4e52-91ff-a06bd2328fc9">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdCapacidad</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="e519c2ff-8822-48c5-b5a7-87725526fbe1">
+          <CubeDimensionID>Caracteristicas Territoriales</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="d2aeca2e-4dce-4a95-8604-c0b3fc7bea00">
+              <AttributeID>Id Caracteristica</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="1367cea4-693e-48e5-899a-3b28f0e059eb">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="0a97e231-50be-4b7d-830e-7e02fba38c43">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdCaracteristica</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="2169412a-ed57-487a-8620-d06910b9964a">
+          <CubeDimensionID>Poblacion</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="62a65d86-cbb2-4c41-a590-60ba6d09cad1">
+              <AttributeID>Id Poblacion</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="d40bf603-221a-4430-a759-daf3503d03d6">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="b44d4fc4-7e65-48d6-a39b-da86e335d1d5">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdPoblacion</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="54c5f9b6-e486-4bb6-9033-d5f01a8acb07">
+          <CubeDimensionID>Tiempo</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="a9d8923e-f3f0-4558-9428-0074ed7620ab">
+              <AttributeID>Id Tiempo</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="176c7b4b-aa2f-4ff1-b1c1-88cf5161aeb6">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="aa475f6e-06dc-4755-a160-62fadc685b46">
+                    <TableID>dbo_Fact_IRA</TableID>
+                    <ColumnID>IdTiempo</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="b43eaaf7-bbec-4220-81e2-f5f281d15282">
+    <DataSourceViewID>DSV_Vigilancia_IRA</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="fedc7b4b-cc3b-4244-ac05-850b7c0b7db1">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <Commands>
+        <Command>
+          <Text>/*
+El comando CALCULATE controla la agregación de celdas hoja en el cubo.
+Si se elimina o modifica el comando CALCULATE, se ven afectados los datos del cubo.
+Solo debe editar este comando si especifica manualmente cómo se agrega el cubo.
+*/
+CALCULATE; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Total de Neumonias en Grupos Etarios]
+ AS [Measures].[Neumonias Menores de 5 Años]
++
+[Measures].[Neumonias de 60 Años a Mas], 
+FORMAT_STRING = "#,##0", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Totales Epidemiologicos' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Total de Hospitalizaciones en Grupos Etarios]
+ AS [Measures].[Hospitalizados Menores de 5 Años]
++
+[Measures].[Hospitalizados de 60 Años a Mas], 
+FORMAT_STRING = "#,##0", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Totales Epidemiologicos' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Total de Defunciones en Grupos Etarios]
+ AS [Measures].[Defunciones Menores de 5 Años]
++
+[Measures].[Defunciones de 60 Años a Mas], 
+FORMAT_STRING = "#,##0", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Totales Epidemiologicos' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Porcentaje de Neumonias Menores de 5]
+ AS IIF(
+    [Measures].[Total de Neumonias en Grupos Etarios] = 0,
+    NULL,
+    [Measures].[Neumonias Menores de 5 Años]
+    /
+    [Measures].[Total de Neumonias en Grupos Etarios]
+), 
+FORMAT_STRING = "0.00%", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Indicadores Porcentuales' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Porcentaje de Neumonias de 60 a Mas]
+ AS IIF(
+    [Measures].[Total de Neumonias en Grupos Etarios] = 0,
+    NULL,
+    [Measures].[Neumonias de 60 Años a Mas]
+    /
+    [Measures].[Total de Neumonias en Grupos Etarios]
+), 
+FORMAT_STRING = "0.00%", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Indicadores Porcentuales' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Porcentaje de Defunciones de 60 a Mas]
+ AS IIF(
+    [Measures].[Total de Defunciones en Grupos Etarios] = 0,
+    NULL,
+    [Measures].[Defunciones de 60 Años a Mas]
+    /
+    [Measures].[Total de Defunciones en Grupos Etarios]
+), 
+FORMAT_STRING = "0.00%", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Indicadores Porcentuales' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; 
+CREATE MEMBER CURRENTCUBE.[Measures].[Variacion Anual de IRA no Neumonia]
+ AS IIF(
+    [Tiempo].[Calendario Epidemiologico].CurrentMember.Level.Ordinal &lt;&gt; 1
+
+    OR IsEmpty([Measures].[IRA no Neumonia])
+
+    OR IsEmpty(
+        (
+            [Measures].[IRA no Neumonia],
+            [Tiempo].[Calendario Epidemiologico].CurrentMember.PrevMember
+        )
+    )
+
+    OR
+    (
+        [Measures].[IRA no Neumonia],
+        [Tiempo].[Calendario Epidemiologico].CurrentMember.PrevMember
+    ) = 0,
+
+    NULL,
+
+    (
+        [Measures].[IRA no Neumonia]
+        -
+        (
+            [Measures].[IRA no Neumonia],
+            [Tiempo].[Calendario Epidemiologico].CurrentMember.PrevMember
+        )
+    )
+    /
+    (
+        [Measures].[IRA no Neumonia],
+        [Tiempo].[Calendario Epidemiologico].CurrentMember.PrevMember
+    )
+), 
+FORMAT_STRING = "0.00%", 
+VISIBLE = 1 ,  DISPLAY_FOLDER = 'Indicadores Temporales' ,  ASSOCIATED_MEASURE_GROUP = 'Indicadores Epidemiologicos'  ; </Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+</Cube>

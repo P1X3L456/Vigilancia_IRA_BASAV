@@ -1,0 +1,290 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="0bfe07b8-5b06-4113-8824-514c367b00b0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Nivel Socioeconomico</ID>
+  <Name>Nivel Socioeconomico</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-805" scrolltop="-2974" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6371" y="11705" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_NivelSocioeconomico" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="4720" height="3387" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000701200003b0d0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_NivelSocioeconomico" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-805</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-2974</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="231">
+            <Shape Id="Id Nivel Socioeconomico" Expanded="true">
+              <Attributes>
+                <Attribute Id="Id Nivel Socioeconomico" />
+                <Attribute Id="Ano" />
+                <Attribute Id="Ingreso Promedio Mensual" />
+                <Attribute Id="Nivel Socioeconomico" />
+                <Attribute Id="Porcentaje Pobreza" />
+                <Attribute Id="Porcentaje Pobreza Extrema" />
+                <Attribute Id="Ubigeo" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="1ef4948e-ca8d-447c-a0bd-1da398e7cc10">
+    <DataSourceViewID>DSV_Vigilancia_IRA</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="c2f5d49b-d579-47b3-a0e6-f97388710d3a">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="1f4eef27-2059-4d27-b3ee-a22319cd847e">
+      <ID>Id Nivel Socioeconomico</ID>
+      <Name>Id Nivel Socioeconomico</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="b97d8c8c-7ed9-45eb-9529-a06d331cfd81">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="dccc1ecf-818f-43f8-b780-2fc174a2ba9c">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>IdNivelSocioeconomico</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="db0f76dd-2fd1-4753-a267-a12fbf7353b9">
+          <AttributeID>Ubigeo</AttributeID>
+          <Name>Ubigeo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2bfba49b-72d0-4f3f-9e1c-32612557cfa9">
+          <AttributeID>Ano</AttributeID>
+          <Name>Año</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="992a02b0-56c5-4625-a6e3-70cb0c1f9534">
+          <AttributeID>Porcentaje Pobreza</AttributeID>
+          <Name>Porcentaje Pobreza</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="5d628a7e-2584-4022-83ae-2f1a7885a1b5">
+          <AttributeID>Porcentaje Pobreza Extrema</AttributeID>
+          <Name>Porcentaje Pobreza Extrema</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="426f2af9-cb47-42c4-8110-c72735ca4781">
+          <AttributeID>Ingreso Promedio Mensual</AttributeID>
+          <Name>Ingreso Promedio Mensual</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="87073025-c5a7-45ae-80a1-e0e54b27b591">
+          <AttributeID>Nivel Socioeconomico</AttributeID>
+          <Name>Nivel Socioeconomico</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="bdcd348e-25fb-4996-b499-b13400bd85e7">
+      <ID>Ubigeo</ID>
+      <Name>Ubigeo</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d6aaaf4d-835d-40a8-a5cd-8a9bc4ad2507">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ee27b843-5b0c-4cc0-b2df-7a6f0f249dea">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>Ubigeo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="c7d670b5-9a06-4e40-9d45-dd334abdd556">
+        <DataType>WChar</DataType>
+        <DataSize>6</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ce726b61-ae18-433e-81ff-529088bf32b5">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>Ubigeo</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="524e583b-fbe6-4c5f-8b14-ef80148ef571">
+      <ID>Ano</ID>
+      <Name>Año</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="fc0f7274-7d1c-43a0-839a-9c2559980829">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c8fc5a59-5d2f-4c1f-b9af-92ade632215f">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>Ano</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="167890fa-bd3c-4e8a-9f8d-79c74709f2ce">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b26671c5-52b7-49d4-a5ff-b9f934a02215">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>Ano</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="9030df92-92cb-4f5f-9915-397a512d45e3">
+      <ID>Porcentaje Pobreza</ID>
+      <Name>Porcentaje Pobreza</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="8a10bef2-265d-42f2-b63f-ad9d04392922">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="2f102b57-2f1d-466a-80dd-b2d80246df4a">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>PorcentajePobreza</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="aeb069dd-f9f8-4989-823a-52b2189d2b10">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="85fd3db3-83ad-4f2f-abca-3927409ef26a">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>PorcentajePobreza</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="53dc8209-427e-4156-96a5-8b20723e7423">
+      <ID>Porcentaje Pobreza Extrema</ID>
+      <Name>Porcentaje Pobreza Extrema</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="4e8db6d1-4311-4bb7-8342-57df50f8784b">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="87be18ef-c460-4ca2-b62a-e3aff2c28998">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>PorcentajePobrezaExtrema</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="d0f5ed6d-15e8-45f4-96c8-a282830594f7">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="81812540-87d7-43a7-a770-62c6d3cfdf89">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>PorcentajePobrezaExtrema</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="e46dc180-87be-4e29-8b74-d6b648cae418">
+      <ID>Ingreso Promedio Mensual</ID>
+      <Name>Ingreso Promedio Mensual</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="7f196a50-da31-40c2-bdae-22eb207adc0b">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ee69147e-8966-4e2e-a88f-b9dc369881be">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>IngresoPromedioMensual</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="cebc6de4-9a9f-4da2-b2d9-7db6d75c5d37">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="017b713f-a5ec-4bed-9478-5f9af8078d7a">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>IngresoPromedioMensual</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="8dc7894e-ddfa-482a-8ceb-e38103481c90">
+      <ID>Nivel Socioeconomico</ID>
+      <Name>Nivel Socioeconomico</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="33d9adcc-a0e8-47ee-adf4-a7d363880333">
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ef975785-09dd-438d-a466-c16b51c0f5d0">
+            <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+            <ColumnID>NivelSocioeconomico</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3090937a-032b-4008-a3c5-0e2f6be463f1">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="7986b5aa-a479-4d2f-ac23-08c2a3432ba0">
+          <TableID>dbo_Dim_NivelSocioeconomico</TableID>
+          <ColumnID>NivelSocioeconomico</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

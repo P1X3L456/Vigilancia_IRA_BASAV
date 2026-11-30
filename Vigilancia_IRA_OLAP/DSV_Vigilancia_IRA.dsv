@@ -1,0 +1,330 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="0bf5e28a-845c-4d35-be73-6e24931934fd" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DSV_Vigilancia_IRA</ID>
+  <Name>DSV_Vigilancia_IRA</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>DW Vigilancia IRA</DataSourceID>
+  <Schema>
+    <xs:schema id="DSV_Vigilancia_IRA" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="DSV_Vigilancia_IRA" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="c1be4eac-34a0-4784-875e-63a6d2c8b858">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Fact_IRA" msprop:DbTableName="Fact_IRA" msprop:FriendlyName="Fact_IRA" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="e35dddf0-7aac-48dc-8af5-4929ef80eec4">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdFactIRA" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdFactIRA" msprop:DbColumnName="IdFactIRA" msprop:design-time-name="a79d5af7-beb0-4222-b92d-64edfb0f6539" type="xs:long" />
+                  <xs:element name="IdTiempo" msprop:FriendlyName="IdTiempo" msprop:DbColumnName="IdTiempo" msprop:design-time-name="dd4422b2-be3d-4ee8-a94b-b882158d495c" type="xs:int" />
+                  <xs:element name="IdGeografia" msprop:FriendlyName="IdGeografia" msprop:DbColumnName="IdGeografia" msprop:design-time-name="e247a6b1-4fcc-436f-930f-f9ad5b99b937" type="xs:int" />
+                  <xs:element name="IdNotificador" msprop:FriendlyName="IdNotificador" msprop:DbColumnName="IdNotificador" msprop:design-time-name="5bcc6229-096b-45b7-89ac-aa828227a2f2" type="xs:int" />
+                  <xs:element name="IdPoblacion" msprop:FriendlyName="IdPoblacion" msprop:DbColumnName="IdPoblacion" msprop:design-time-name="3fde5778-4d4f-43ae-865b-21938057cf17" type="xs:int" />
+                  <xs:element name="IdClima" msprop:FriendlyName="IdClima" msprop:DbColumnName="IdClima" msprop:design-time-name="fa28f387-bb15-42ca-af45-38b9ba1f65b0" type="xs:int" />
+                  <xs:element name="IdNivelSocioeconomico" msprop:FriendlyName="IdNivelSocioeconomico" msprop:DbColumnName="IdNivelSocioeconomico" msprop:design-time-name="13d5cc43-41eb-4bf8-bdb7-9d5aaf0fb852" type="xs:int" />
+                  <xs:element name="IdCaracteristica" msprop:FriendlyName="IdCaracteristica" msprop:DbColumnName="IdCaracteristica" msprop:design-time-name="c7bf0df1-5bc1-477a-81d5-f5c5b2e1fa83" type="xs:int" />
+                  <xs:element name="IdCapacidad" msprop:FriendlyName="IdCapacidad" msprop:DbColumnName="IdCapacidad" msprop:design-time-name="087f6428-3ea3-490c-bf01-19516d28be38" type="xs:int" />
+                  <xs:element name="IraNoNeumonia" msprop:FriendlyName="IraNoNeumonia" msprop:DbColumnName="IraNoNeumonia" msprop:design-time-name="c10df320-5ce6-440d-9e62-0fe87488b80c" type="xs:int" />
+                  <xs:element name="NeumoniasMen5" msprop:FriendlyName="NeumoniasMen5" msprop:DbColumnName="NeumoniasMen5" msprop:design-time-name="845b8d94-8d25-4ab5-b290-627422d00d81" type="xs:int" />
+                  <xs:element name="Neumonias60Mas" msprop:FriendlyName="Neumonias60Mas" msprop:DbColumnName="Neumonias60Mas" msprop:design-time-name="422c82e2-48fe-40f7-82c9-f837e9143dd4" type="xs:int" />
+                  <xs:element name="HospitalizadosMen5" msprop:FriendlyName="HospitalizadosMen5" msprop:DbColumnName="HospitalizadosMen5" msprop:design-time-name="c5fe72a0-6dd6-4ef6-ae31-6d32c805d88c" type="xs:int" />
+                  <xs:element name="Hospitalizados60Mas" msprop:FriendlyName="Hospitalizados60Mas" msprop:DbColumnName="Hospitalizados60Mas" msprop:design-time-name="59b050ed-affd-47e4-912c-0dcd6ec17b2a" type="xs:int" />
+                  <xs:element name="DefuncionesMen5" msprop:FriendlyName="DefuncionesMen5" msprop:DbColumnName="DefuncionesMen5" msprop:design-time-name="925a6624-f6f9-464e-8a2b-d8a15aa75328" type="xs:int" />
+                  <xs:element name="Defunciones60Mas" msprop:FriendlyName="Defunciones60Mas" msprop:DbColumnName="Defunciones60Mas" msprop:design-time-name="26a1462e-9250-40ac-bfb8-dd10c3cd7b56" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_CaracteristicasTerritoriales" msprop:DbTableName="Dim_CaracteristicasTerritoriales" msprop:FriendlyName="Dim_CaracteristicasTerritoriales" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="84d09eba-a61f-4d0c-b3e1-37f8961d2f76">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdCaracteristica" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdCaracteristica" msprop:DbColumnName="IdCaracteristica" msprop:design-time-name="1c64195d-34eb-4e69-838b-6570d521a363" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="d77eb303-934e-40c7-9a4b-c24781731dc5">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AltitudMetros" msprop:FriendlyName="AltitudMetros" msprop:DbColumnName="AltitudMetros" msprop:design-time-name="cd5a3566-f906-438c-97ae-85c6c789ef02" type="xs:int" />
+                  <xs:element name="TipoZona" msprop:FriendlyName="TipoZona" msprop:DbColumnName="TipoZona" msprop:design-time-name="4d2db8f2-bdd0-4735-bdae-5e1915769fa3">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="RegionNatural" msprop:FriendlyName="RegionNatural" msprop:DbColumnName="RegionNatural" msprop:design-time-name="e2ff40c4-11ec-48ca-b9d7-ef18b7d7782c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TipoTerritorio" msprop:FriendlyName="TipoTerritorio" msprop:DbColumnName="TipoTerritorio" msprop:design-time-name="1b85ba80-6fbd-4cfe-b6fd-94d9ebcc4055">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_CapacidadSanitaria" msprop:DbTableName="Dim_CapacidadSanitaria" msprop:FriendlyName="Dim_CapacidadSanitaria" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="edf38351-49d5-4446-8dac-4f12d055d085">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdCapacidad" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdCapacidad" msprop:DbColumnName="IdCapacidad" msprop:design-time-name="0625467f-0b9f-4a31-883e-b3493a3995a6" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="39e69f94-4827-4d66-8e69-39637dd055db">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Ano" msprop:FriendlyName="Ano" msprop:DbColumnName="Ano" msprop:design-time-name="b46761a0-2482-433e-bf3a-7525b8a51abe" type="xs:int" />
+                  <xs:element name="CantidadEstablecimientos" msprop:FriendlyName="CantidadEstablecimientos" msprop:DbColumnName="CantidadEstablecimientos" msprop:design-time-name="ca787df4-1c85-451f-ba97-5ac3391196e0" type="xs:int" />
+                  <xs:element name="CamasDisponibles" msprop:FriendlyName="CamasDisponibles" msprop:DbColumnName="CamasDisponibles" msprop:design-time-name="b34203ad-cef9-4c8b-8619-26206a5552ac" type="xs:int" />
+                  <xs:element name="PersonalSalud" msprop:FriendlyName="PersonalSalud" msprop:DbColumnName="PersonalSalud" msprop:design-time-name="12a465c8-062b-442d-95b7-025b8090d3ff" type="xs:int" />
+                  <xs:element name="NivelCapacidad" msprop:FriendlyName="NivelCapacidad" msprop:DbColumnName="NivelCapacidad" msprop:design-time-name="c71a619d-fd5d-439f-aee7-4ed8a64902ca">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Poblacion" msprop:DbTableName="Dim_Poblacion" msprop:FriendlyName="Dim_Poblacion" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="582a2036-770a-4ae8-b161-f33eb70c0897">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdPoblacion" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdPoblacion" msprop:DbColumnName="IdPoblacion" msprop:design-time-name="571f4474-e9c4-419a-ae7f-e953e4676272" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="b2da9198-abf0-44ab-9b0a-daa5d814dd12">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Ano" msprop:FriendlyName="Ano" msprop:DbColumnName="Ano" msprop:design-time-name="615ccc3d-cd11-4817-a2c8-d7ba8bab82ba" type="xs:int" />
+                  <xs:element name="PoblacionTotal" msprop:FriendlyName="PoblacionTotal" msprop:DbColumnName="PoblacionTotal" msprop:design-time-name="9d394850-0f87-4cc2-a0b3-a4369eba64a3" type="xs:int" />
+                  <xs:element name="PoblacionMen5" msprop:FriendlyName="PoblacionMen5" msprop:DbColumnName="PoblacionMen5" msprop:design-time-name="efd94ccf-a149-4249-8731-b854cfedfadc" type="xs:int" />
+                  <xs:element name="Poblacion60Mas" msprop:FriendlyName="Poblacion60Mas" msprop:DbColumnName="Poblacion60Mas" msprop:design-time-name="511c5dad-2014-4e64-8391-da92118597cd" type="xs:int" />
+                  <xs:element name="SuperficieKm2" msprop:FriendlyName="SuperficieKm2" msprop:DbColumnName="SuperficieKm2" msprop:design-time-name="f009b780-0603-446e-9197-7757835f801b" type="xs:decimal" />
+                  <xs:element name="DensidadPoblacional" msprop:FriendlyName="DensidadPoblacional" msprop:DbColumnName="DensidadPoblacional" msprop:design-time-name="6fe8971e-c3e3-4fa8-9ec2-336394b02979" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Notificador" msprop:DbTableName="Dim_Notificador" msprop:FriendlyName="Dim_Notificador" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="799f9111-83c2-460d-93d0-a643a7b8d836">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdNotificador" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdNotificador" msprop:DbColumnName="IdNotificador" msprop:design-time-name="3e318bcf-b2dd-4133-974d-686661f92c2f" type="xs:int" />
+                  <xs:element name="CodigoNotificador" msprop:FriendlyName="CodigoNotificador" msprop:DbColumnName="CodigoNotificador" msprop:design-time-name="6e77202c-345c-4ef9-8227-4028fa9f71a8" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Clima" msprop:DbTableName="Dim_Clima" msprop:FriendlyName="Dim_Clima" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="34e6ed89-46b6-4cd4-8403-aeaf913b0953">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdClima" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdClima" msprop:DbColumnName="IdClima" msprop:design-time-name="febc5f90-d89a-45c9-9c26-762673c5b285" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="c676e1ca-cde8-4ecd-9d5b-4d2891e82f97">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Ano" msprop:FriendlyName="Ano" msprop:DbColumnName="Ano" msprop:design-time-name="053a4411-d99c-4f09-a25b-72e5ed50098d" type="xs:int" />
+                  <xs:element name="TemperaturaPromedio" msprop:FriendlyName="TemperaturaPromedio" msprop:DbColumnName="TemperaturaPromedio" msprop:design-time-name="91b9171c-7e5b-4489-8cc2-6ff4136606ef" type="xs:decimal" />
+                  <xs:element name="HumedadPromedio" msprop:FriendlyName="HumedadPromedio" msprop:DbColumnName="HumedadPromedio" msprop:design-time-name="1b8e5ded-f6ca-40aa-b5d9-2c7eb6e18d42" type="xs:decimal" />
+                  <xs:element name="PrecipitacionAnual" msprop:FriendlyName="PrecipitacionAnual" msprop:DbColumnName="PrecipitacionAnual" msprop:design-time-name="59facbd5-3b83-48ba-9287-b73c4834f704" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Tiempo" msprop:DbTableName="Dim_Tiempo" msprop:FriendlyName="Dim_Tiempo" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="2c48e5fb-8cb6-4f0a-818e-3c46540312a3">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdTiempo" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdTiempo" msprop:DbColumnName="IdTiempo" msprop:design-time-name="8016babc-909f-4c88-83b0-70dc64724f00" type="xs:int" />
+                  <xs:element name="Ano" msprop:FriendlyName="Ano" msprop:DbColumnName="Ano" msprop:design-time-name="c2e481c8-e173-4ea6-ad3d-30d245f7d8e1" type="xs:int" />
+                  <xs:element name="Semana" msprop:FriendlyName="Semana" msprop:DbColumnName="Semana" msprop:design-time-name="cc2ca70c-0b76-4834-b20e-c0b1fe4112cc" type="xs:int" />
+                  <xs:element name="Trimestre" msprop:FriendlyName="Trimestre" msprop:DbColumnName="Trimestre" msprop:design-time-name="e07e96ee-a11f-49ff-9dbc-e4cc4bf07e7f" type="xs:int" />
+                  <xs:element name="Temporada" msprop:FriendlyName="Temporada" msprop:DbColumnName="Temporada" msprop:design-time-name="e7df8c2c-87f8-4caf-84a0-09c2de3e0233">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_NivelSocioeconomico" msprop:DbTableName="Dim_NivelSocioeconomico" msprop:FriendlyName="Dim_NivelSocioeconomico" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="80f626f3-7a7a-40e4-b15b-e25b4098cba4">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdNivelSocioeconomico" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdNivelSocioeconomico" msprop:DbColumnName="IdNivelSocioeconomico" msprop:design-time-name="c461f1b9-f939-49ba-b24e-e0a77781f25d" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="8907e265-5a28-424a-9585-c70c9fc17d39">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Ano" msprop:FriendlyName="Ano" msprop:DbColumnName="Ano" msprop:design-time-name="34fdd81d-4e7e-4063-ab8c-e05b78639f36" type="xs:int" />
+                  <xs:element name="PorcentajePobreza" msprop:FriendlyName="PorcentajePobreza" msprop:DbColumnName="PorcentajePobreza" msprop:design-time-name="94d5ff58-51e1-4a32-841f-f78c9c005cc3" type="xs:decimal" />
+                  <xs:element name="PorcentajePobrezaExtrema" msprop:FriendlyName="PorcentajePobrezaExtrema" msprop:DbColumnName="PorcentajePobrezaExtrema" msprop:design-time-name="225f7709-ee73-4dae-b69f-3afc0c1d1baa" type="xs:decimal" />
+                  <xs:element name="IngresoPromedioMensual" msprop:FriendlyName="IngresoPromedioMensual" msprop:DbColumnName="IngresoPromedioMensual" msprop:design-time-name="e7ab41b1-32a0-44ad-9afc-92c840efbfc8" type="xs:decimal" />
+                  <xs:element name="NivelSocioeconomico" msprop:FriendlyName="NivelSocioeconomico" msprop:DbColumnName="NivelSocioeconomico" msprop:design-time-name="2c4aa084-a717-48a4-889c-3cab7d4d4552">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Geografia" msprop:DbTableName="Dim_Geografia" msprop:FriendlyName="Dim_Geografia" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="3a00e120-c596-4400-b37e-16e08f03a403">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="IdGeografia" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="IdGeografia" msprop:DbColumnName="IdGeografia" msprop:design-time-name="0c9e39a5-81a1-4712-8a31-16db89a06db7" type="xs:int" />
+                  <xs:element name="Ubigeo" msprop:FriendlyName="Ubigeo" msprop:DbColumnName="Ubigeo" msprop:design-time-name="f07003f6-e4a2-4a3a-ba16-0a0e7357e3d9">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NombreDistrito" msprop:FriendlyName="NombreDistrito" msprop:DbColumnName="NombreDistrito" msprop:design-time-name="a7b8224d-8a34-4618-a5f2-de979c234a8a">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IdProvincia" msprop:FriendlyName="IdProvincia" msprop:DbColumnName="IdProvincia" msprop:design-time-name="0dee9b1d-4114-4116-b9a2-53b7fdb883fa" type="xs:int" />
+                  <xs:element name="NombreProvincia" msprop:FriendlyName="NombreProvincia" msprop:DbColumnName="NombreProvincia" msprop:design-time-name="7fb05fb5-d2c7-4c9c-b416-69dca50cc28f">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IdDepartamento" msprop:FriendlyName="IdDepartamento" msprop:DbColumnName="IdDepartamento" msprop:design-time-name="a732ac3b-5048-4a09-8211-5ca69b563e07" type="xs:int" />
+                  <xs:element name="NombreDepartamento" msprop:FriendlyName="NombreDepartamento" msprop:DbColumnName="NombreDepartamento" msprop:design-time-name="d87ab554-5c6f-4293-9c11-16c4362fd91d">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdFactIRA" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_CaracteristicasTerritoriales_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_CaracteristicasTerritoriales" />
+          <xs:field xpath="IdCaracteristica" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_CapacidadSanitaria_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_CapacidadSanitaria" />
+          <xs:field xpath="IdCapacidad" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Poblacion_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Poblacion" />
+          <xs:field xpath="IdPoblacion" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Notificador_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Notificador" />
+          <xs:field xpath="IdNotificador" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Clima_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Clima" />
+          <xs:field xpath="IdClima" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Tiempo_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Tiempo" />
+          <xs:field xpath="IdTiempo" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_NivelSocioeconomico_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_NivelSocioeconomico" />
+          <xs:field xpath="IdNivelSocioeconomico" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Geografia_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Geografia" />
+          <xs:field xpath="IdGeografia" />
+        </xs:unique>
+        <xs:keyref name="FK_FactIRA_Tiempo" refer="dbo_Dim_Tiempo_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdTiempo" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Poblacion" refer="dbo_Dim_Poblacion_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdPoblacion" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Caracteristica" refer="dbo_Dim_CaracteristicasTerritoriales_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdCaracteristica" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Capacidad" refer="dbo_Dim_CapacidadSanitaria_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdCapacidad" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Geografia" refer="dbo_Dim_Geografia_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdGeografia" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Notificador" refer="dbo_Dim_Notificador_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdNotificador" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_Clima" refer="dbo_Dim_Clima_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdClima" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactIRA_NivelSocioeconomico" refer="dbo_Dim_NivelSocioeconomico_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_IRA" />
+          <xs:field xpath="IdNivelSocioeconomico" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <DSV_Vigilancia_IRA xmlns="" />
+  </Schema>
+</DataSourceView>

@@ -1,0 +1,269 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="7f4691e9-37e2-454d-ab6e-9ec1cb0452b3" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Capacidad Sanitaria</ID>
+  <Name>Capacidad Sanitaria</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-911" scrolltop="-2974" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6371" y="12298" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_CapacidadSanitaria" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="4509" height="3387" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00009d1100003b0d0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_CapacidadSanitaria" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-911</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-2974</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="fedd6efd-0599-4e6b-9316-cc5da07cb3cf">
+    <DataSourceViewID>DSV_Vigilancia_IRA</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="80e60979-6cb9-4c23-b4f8-1c4d8de11533">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="b4323e10-06bf-4797-81f0-cd2fa1b08ff2">
+      <ID>Id Capacidad</ID>
+      <Name>Id Capacidad</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="69ccbee2-16a5-47ed-a319-e5c65d9a7f5e">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="d72751a1-17c1-4f37-b39d-7ca00dddafed">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>IdCapacidad</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="4c81e375-1bdc-4544-bb00-b296b2984f4c">
+          <AttributeID>Ubigeo</AttributeID>
+          <Name>Ubigeo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="41a2c1ca-2499-454a-ba87-ddbba83612be">
+          <AttributeID>Ano</AttributeID>
+          <Name>Año</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="bf2d08e8-ecc4-48ca-a899-2373aadedb9b">
+          <AttributeID>Cantidad Establecimientos</AttributeID>
+          <Name>Cantidad de Establecimientos</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="692a8880-479f-49ad-8bdc-b24dcbda12e3">
+          <AttributeID>Camas Disponibles</AttributeID>
+          <Name>Camas Disponibles</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3e6b7dbb-eabf-400d-b081-c6055c563090">
+          <AttributeID>Personal Salud</AttributeID>
+          <Name>Personal de Salud</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="c1ba1c23-ec7b-43d2-b131-c585b7fe1af1">
+          <AttributeID>Nivel Capacidad</AttributeID>
+          <Name>Nivel de Capacidad</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7408903d-e61a-4308-8cfc-666953e09328">
+      <ID>Ubigeo</ID>
+      <Name>Ubigeo</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="263c1de7-a5a7-4342-ba2b-0c4932b1c59e">
+          <DataType>WChar</DataType>
+          <DataSize>6</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6402f65b-8ac8-48be-ae28-6a16b961ff8a">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>Ubigeo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="7384c949-a9be-471a-bfda-5e8664297702">
+        <DataType>WChar</DataType>
+        <DataSize>6</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="1ec97fea-a52a-4416-8632-0c541b69a332">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>Ubigeo</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="6b15e652-1e6b-4a02-b41a-abd9f928a576">
+      <ID>Ano</ID>
+      <Name>Año</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="502c3031-9637-4045-855f-1a915a66c1e5">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="eed4b252-7fc2-43e6-88c6-fdde1a969f06">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>Ano</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="46712652-6c27-4715-8cf8-1a9e235b8f58">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="9ea855b7-11e7-4a71-8518-a628a3636d45">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>Ano</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="e0068fb6-ff07-4b8e-926b-21d256cf3327">
+      <ID>Cantidad Establecimientos</ID>
+      <Name>Cantidad de Establecimientos</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="84dc1705-4026-4337-8de8-d1e9ce28c30e">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="add5cf33-633e-40d2-9325-b83d2f12ab16">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>CantidadEstablecimientos</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="5f4cc1dd-d6f9-4943-af75-45c529604d19">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="c7ba6130-6a5e-449b-abf6-68af44c4594b">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>CantidadEstablecimientos</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="ad7920e0-644d-46bd-ac1d-062203c269de">
+      <ID>Camas Disponibles</ID>
+      <Name>Camas Disponibles</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="fc03621b-0fc9-4609-a66f-1a9b4ef928a9">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="81c3cc7c-e905-42ae-b6da-b33f7a35a796">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>CamasDisponibles</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="602122a1-12d3-452e-8b1a-0f0ebca409d2">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="4751bf32-f029-408e-80c6-6a7849731f14">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>CamasDisponibles</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="fb4b12a1-7be1-4468-81f6-c9656fd14545">
+      <ID>Personal Salud</ID>
+      <Name>Personal de Salud</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="f5a13eb8-d2cd-452f-a0e2-97e78e0a6f82">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="aeda6e62-6dde-4843-a1cb-f0cb3ebf7d47">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>PersonalSalud</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="f4adb56d-3b27-4e67-83fe-02c252425c68">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="3ab228d2-ec56-42c4-829d-80bf76ac89e6">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>PersonalSalud</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="19b5bcc2-5a8e-473a-b475-8f56e3179bb4">
+      <ID>Nivel Capacidad</ID>
+      <Name>Nivel de Capacidad</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="efc50c56-d695-4e65-a98c-d5b9a751ec35">
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="09d6fe0a-5665-4687-95e9-32a5b4d47ad4">
+            <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+            <ColumnID>NivelCapacidad</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="dcbc21d1-08bd-40fa-bd85-a20fb15d7b5b">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="463cac94-90fa-40a7-b21f-9caa345017a8">
+          <TableID>dbo_Dim_CapacidadSanitaria</TableID>
+          <ColumnID>NivelCapacidad</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>
